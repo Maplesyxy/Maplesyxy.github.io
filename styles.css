@@ -234,13 +234,6 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; position: relati
 
 /* Cards */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
-.zigzag { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 0 16px; }
-.zigzag .card { position: relative; padding-top: 30px; }
-.zigzag .card:nth-child(odd) { grid-column: 1 / 8; z-index: 1; }
-.zigzag .card:nth-child(even) { grid-column: 6 / 13; margin-top: -44px; z-index: 2; }
-.zigzag .card:nth-child(n+3) { margin-top: 28px; }
-.zigzag .card:nth-child(4) { margin-top: -16px; }
-.idx { position: absolute; right: 18px; top: -18px; font-family: var(--serif); font-weight: 300; font-size: 3.2rem; line-height: 1; letter-spacing: -.04em;
   color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--highlight) 70%, transparent); background: var(--card); padding: 0 6px; }
 .card { display: flex; flex-direction: column; gap: 6px; padding: 22px; }
 .card:hover { transform: translateY(-3px); }
@@ -322,8 +315,6 @@ div.card { cursor: default; }
 @media (max-width: 960px) {
   .btn-nav { margin-left: auto; }
   .cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .zigzag { gap: 16px; }
-  .zigzag .card:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
   .about-grid { grid-template-columns: 1fr; }
   .awards { grid-template-columns: 1fr; }
   .stats-inner { grid-template-columns: repeat(2, 1fr); }
@@ -351,7 +342,6 @@ div.card { cursor: default; }
   .backdrop img { opacity: .22; }
   .cards, .cards-2 { grid-template-columns: 1fr; }
   .cards .featured { grid-column: auto; }
-  .idx { font-size: 2.4rem; }
   .night { margin-top: 90px; margin-bottom: 70px; }
   .section-head { flex-direction: column; align-items: flex-start; }
   .section-note { text-align: left; }
