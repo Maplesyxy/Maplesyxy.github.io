@@ -483,3 +483,31 @@ main.sub { padding-top: 84px; min-height: 72vh; }
   .book, .roll, .roll span, .odo i { transition: none; }
   [data-shelf="spines"] .book[class*="is-"] { animation-duration: .01s; }
 }
+
+/* ---------- Footer: short block, peaks rise above its top edge; site accents share its green ---------- */
+.foot, .foot-stage { background: var(--fbg, #1c3a2a); }
+.foot { color: var(--fink, #f6f3ea); }
+.foot-copy > p:not(.foot-meta) { color: color-mix(in srgb, var(--fink, #f6f3ea) 92%, transparent); }
+.foot-meta { color: color-mix(in srgb, var(--fink, #f6f3ea) 62%, transparent); }
+.foot-meta a:hover { color: var(--fink, #f6f3ea); }
+.foot-cta { background: var(--fbtn, #fafaf7); color: var(--fbtn-ink, #1c3a2a); }
+/* size: shorter block, smaller words */
+[data-fh] .foot-copy h2 { font-size: calc(clamp(2.6rem, 6.6vw, 8rem) * var(--k)); }
+[data-fh] .foot-copy > p:not(.foot-meta) { font-size: max(.95rem, calc(clamp(1rem, 1.6vw, 1.9rem) * var(--k) * 1.12)); margin-bottom: .9em; }
+[data-fh] .foot-cta { font-size: max(.9rem, calc(clamp(.95rem, 1.35vw, 1.55rem) * var(--k) * 1.1)); padding: .7em 1.5em; }
+[data-fh] .foot-meta { margin-top: 1.1em; }
+[data-fh="s"] .foot { --foot-h: clamp(260px, 20vw, 440px); --k: .62; }
+/* peaks: larger than the block, rising above its top edge */
+[data-fpk="out"] .foot { --over: 11vw; overflow: visible; clip-path: inset(calc(var(--over) * -1) 0 0 0); margin-top: calc(var(--over) + clamp(40px, 5vw, 80px)); }
+[data-fpk="out"] .foot-stage { overflow: visible; }
+[data-fpk="out"] .foot-art { width: 108%; left: auto; right: -3%; }
+[data-fpk="out"] .foot-copy { width: min(40%, 640px); top: 42%; }
+/* the site's dark accents take the footer's green */
+:root[data-site="green"][data-theme="light"] { --accent: #1c3a2a; --accent-soft: #e8efe8; --night: #12251b; }
+:root[data-site="green"][data-theme="dark"] { --night: #0c1a13; --accent-soft: #1b2a22; }
+@media (max-width: 820px) {
+  [data-fh] .foot { --foot-h: 400px; --k: .8; }
+  [data-fpk] .foot-art { width: 190%; height: auto; left: auto; right: -8%; }
+  [data-fpk="out"] .foot { --over: 0px; }
+  [data-fpk="out"] .foot-copy { width: 88%; }
+}
