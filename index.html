@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-page="index" data-foot="curtain" data-cta="copy" data-shelf="spines" data-shelves="stacked" data-nav="all" data-orgs="grid" data-awards="years" data-stats="roll" data-fh="s" data-fpk="out" data-site="green">
+<html lang="en" data-theme="light" data-page="index" data-foot="curtain" data-cta="copy" data-shelf="spines" data-shelves="stacked" data-orgs="grid" data-awards="years" data-stats="roll" data-fh="s" data-fpk="out" data-site="green">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,16 +42,17 @@
     <nav class="nav glass" aria-label="Primary">
       <a class="brand" href="#top"><img class="brand-leaf" src="assets/icon-512.png" alt="" width="28" height="28">Annabelle Yao</a>
       <ul class="nav-links" id="nav-links">
-        <li class="home"><a href="#top" aria-current="page">Home</a></li>
-        <li class="sec"><a href="#about">About</a></li>
-        <li class="sec"><a href="#experience">Experience</a></li>
-        <li class="sec"><a href="#research">Research</a></li>
-        <li class="sep" aria-hidden="true"></li>
-        <li class="pg"><a href="reads.html">Reads</a></li>
-        <li class="pg"><a href="organizations.html">Organizations</a></li>
-        <li class="pg"><a href="awards.html">Awards</a></li>
+        <li class="has-menu">
+          <a href="#about">About <svg class="caret" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
+          <ul class="submenu">
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="organizations.html">Organizations</a></li>
+          </ul>
+        </li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="reads.html">Reads</a></li>
+        <li><a href="awards.html">Awards</a></li>
       </ul>
-      <a class="btn btn-nav" href="#contact">Say hello <span aria-hidden="true">›</span></a>
       <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -148,91 +149,10 @@
 
     <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path pathLength="1" d="M0 30 150 12 260 26 380 6 470 22 600 10 720 28 860 8 980 24 1100 14 1200 26"/></svg></div>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <div class="section-head">
-        <h2><span class="num" aria-hidden="true">02</span>Experience</h2>
-      </div>
-      <ol class="timeline">
-        <li>
-          <div class="when">Aug 2026 –</div>
-          <div class="what glass">
-            <h3>Yale University</h3>
-            <p class="role">Hillhouse Fellow · Tech Sector Analyst, Yale Student Investment Group</p>
-            <p>
-              One of seven Hillhouse Fellows in the class of 2030. At YSIG, a student-managed fund with $450K+
-              AUM, I cover the technology sector: most recently a short pitch on Synopsys (SNPS), and before that a short
-              on Reddit (RDDT) ahead of its Q2 2026 earnings, after which the stock fell.
-            </p>
-          </div>
-        </li>
-        <li>
-          <div class="when">Jul 2026</div>
-          <div class="what glass">
-            <h3>Jane Street</h3>
-            <p class="role">Participant, WiSE Program</p>
-            <p>Jane Street’s Women in STEM program. First place in the WiSE Estimathon.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">Jun – Jul 2026</div>
-          <div class="what glass">
-            <h3>Ruitian Capital</h3>
-            <p class="role">Quant Research Intern</p>
-            <p>
-              ML research on financial signal prediction at a $2B+ AUM fund. Built and backtested MLP and
-              Transformer models with BARRA factor analysis, ran 72+ hyperparameter experiments, and
-              fine-tuned per-instrument models.
-            </p>
-          </div>
-        </li>
-        <li>
-          <div class="when">Aug 2025 – Jun 2026</div>
-          <div class="what glass is-link">
-            <h3>MIT CSAIL <span class="muted">· Mantis AI</span></h3>
-            <p class="role">Research Team Leader · <a class="role-link" href="https://compbio.mit.edu/" target="_blank" rel="noopener">Kellis Lab</a> · <a class="role-link" href="https://home.withmantis.com/" target="_blank" rel="noopener">Mantis</a></p>
-            <p>
-              Recruited by Prof. Manolis Kellis for Mantis, the first cartography-based AI search platform;
-              appointed to the student leadership team within five months, lectured in the MIT IAP course on
-              the news vertical I built, and drafted the project’s first business plan for seed-round pitches.
-            </p>
-            <a class="btn btn-card stretched" href="https://home.withmantis.com/" target="_blank" rel="noopener">Check out Mantis <span aria-hidden="true">›</span></a>
-          </div>
-        </li>
-        <li>
-          <div class="when">Jun – Jul 2025</div>
-          <div class="what glass">
-            <h3>Thomas Jefferson University <span class="muted">· Sidney Kimmel Cancer Center</span></h3>
-            <p class="role">Hutchins Science Scholar · Research Intern, <a class="role-link" href="https://research.jefferson.edu/labs/researcher/dang-laboratory.html" target="_blank" rel="noopener">Dang Lab</a></p>
-            <p>
-              Eight-week paid wet-lab internship working toward a new liver-cancer treatment: antisense
-              oligonucleotides that knock down the oncogenic protein NELFE in hepatocellular carcinoma. Ran 40+
-              PCRs, Western blots, mouse dissections and IVIS imaging; first author of the resulting 13-page
-              report; shadowed five surgeries including two liver transplants.
-            </p>
-          </div>
-        </li>
-        <li>
-          <div class="when">Jun – Jul 2024</div>
-          <div class="what glass">
-            <h3>UCSB Summer Research Academy <span class="muted">· Neuromorphic Computing</span></h3>
-            <p class="role">Team Leader</p>
-            <p>
-              Led a three-person team building a custom Vision Transformer in PyTorch for DVS128 Gesture
-              event-camera data, exploiting temporal sparsity to cut redundant computation while improving
-              accuracy. 150+ research hours, 4.0 GPA; first author on the resulting paper.
-            </p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path pathLength="1" d="M0 30 150 12 260 26 380 6 470 22 600 10 720 28 860 8 980 24 1100 14 1200 26"/></svg></div>
-
     <!-- RESEARCH -->
     <section id="research" class="section">
       <div class="section-head">
-        <h2><span class="num" aria-hidden="true">03</span>Research &amp; Publications</h2>
+        <h2><span class="num" aria-hidden="true">02</span>Research &amp; Publications</h2>
         <a class="section-link" href="https://scholar.google.com/citations?user=dfx8YmQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
       </div>
       <ol class="pubs pubs-grid">

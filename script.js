@@ -8,10 +8,22 @@
   let stored = null;
   try { stored = localStorage.getItem('theme'); } catch (e) {}
   if (stored === 'dark' || stored === 'light') root.setAttribute('data-theme', stored);
+  // Switching theme plays a short day: the sun crosses the sky and sets, then the moon rises (reversed for light).
+  const SKY_MS = 1900;
+  let sky = null;
   toggle?.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
+    const flip = () => { root.setAttribute('data-theme', next); try { localStorage.setItem('theme', next); } catch (e) {} };
+    if (reduced || sky) { flip(); return; }
+    sky = document.createElement('div');
+    sky.className = 'sky-fx ' + (next === 'dark' ? 'to-dark' : 'to-light');
+    sky.setAttribute('aria-hidden', 'true');
+    sky.style.setProperty('--sky-t', SKY_MS + 'ms');
+    sky.innerHTML = '<div class="wash"></div><div class="arc sun"><div class="orb"></div></div><div class="arc moon"><div class="orb"></div></div>';
+    document.body.appendChild(sky);
+    root.classList.add('theming');
+    setTimeout(flip, SKY_MS * 0.46);
+    setTimeout(() => { sky.remove(); sky = null; root.classList.remove('theming'); }, SKY_MS + 80);
   });
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();

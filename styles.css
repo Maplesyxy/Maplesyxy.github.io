@@ -98,7 +98,6 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; position: relati
 .nav-links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1.5px; background: var(--highlight); transition: right .25s ease; }
 .nav-links a:hover::after, .nav-links a.active::after { right: 0; }
 .nav-links a:hover, .nav-links a.active { color: var(--ink); }
-.btn-nav { padding: 8px 16px; font-size: .88rem; background: var(--accent); color: var(--accent-ink); }
 .theme-toggle { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; border: 1px solid var(--edge); border-radius: 50%; background: var(--card); color: var(--ink-2); cursor: pointer; }
 .theme-toggle:hover { color: var(--ink); border-color: var(--ink-3); }
 .icon-sun { display: none; }
@@ -313,7 +312,6 @@ div.card { cursor: default; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .btn-nav { margin-left: auto; }
   .cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .about-grid { grid-template-columns: 1fr; }
   .awards { grid-template-columns: 1fr; }
@@ -351,11 +349,9 @@ div.card { cursor: default; }
 }
 
 /* ---------- Pages: nav, rail, subpage header ---------- */
-.nav-links { gap: 18px; align-items: center; }
-.nav-links .sep { width: 1px; height: 18px; background: var(--line); }
+.nav-links { gap: 26px; align-items: center; margin-right: 6px; }
 .nav-links a[aria-current="page"] { color: var(--ink); }
 .nav-links a[aria-current="page"]::after { right: 0; }
-[data-nav="all"] .nav-links .home { display: none; }
 .menu-toggle { display: none; place-items: center; width: 36px; height: 36px; flex: none; border: 1px solid var(--edge); border-radius: 50%; background: var(--card); color: var(--ink-2); cursor: pointer; }
 main.sub { padding-top: 84px; min-height: 72vh; }
 .page-title { font-size: clamp(2.4rem, 4.6vw, 3.6rem); font-weight: 400; font-variation-settings: "opsz" 144; letter-spacing: -.02em; }
@@ -463,12 +459,13 @@ main.sub { padding-top: 84px; min-height: 72vh; }
   .nav { position: relative; }
   .nav-links { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 8px); margin: 0; padding: 10px 18px; flex-direction: column; align-items: stretch; gap: 0; background: var(--card); border: 1px solid var(--edge); border-radius: 18px; box-shadow: var(--shadow); }
   .nav.open .nav-links { display: flex; }
-  .nav-links li, html[data-nav] .nav-links .sec { display: block; }
-  html[data-nav] .nav-links .home, html[data-nav] .nav-links .sep { display: none; }
+  .nav-links li { display: block; }
+  .menu-toggle { margin-left: auto; }
+  .has-menu .submenu { position: static; display: block; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; background: none; padding: 0 0 4px 16px; min-width: 0; }
+  .submenu::before, .caret { display: none; }
   .nav-links a { display: block; padding: 10px 0; font-size: 1rem; }
   .nav-links a::after { display: none; }
 }
-@media (max-width: 420px) { .btn-nav { display: none; } .menu-toggle { margin-left: auto; } }
 @media (prefers-reduced-motion: reduce) {
   .book, .roll, .roll span, .odo i { transition: none; }
   [data-shelf="spines"] .book[class*="is-"] { animation-duration: .01s; }
@@ -501,3 +498,33 @@ main.sub { padding-top: 84px; min-height: 72vh; }
   [data-fpk="out"] .foot { --over: 0px; }
   [data-fpk="out"] .foot-copy { width: 88%; }
 }
+
+/* ---------- About dropdown ---------- */
+.has-menu { position: relative; }
+.has-menu > a { display: inline-flex; align-items: center; gap: 6px; }
+.has-menu > a.in-section { color: var(--ink); }
+.caret { transition: transform .2s ease; }
+.has-menu:hover .caret, .has-menu:focus-within .caret { transform: rotate(180deg); }
+.submenu { list-style: none; margin: 0; padding: 8px; position: absolute; left: -14px; top: calc(100% + 14px); min-width: 180px; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; box-shadow: var(--shadow);
+  opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+.submenu::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+.has-menu:hover .submenu, .has-menu:focus-within .submenu { opacity: 1; visibility: visible; transform: none; }
+.submenu a { display: block; padding: 8px 12px; border-radius: 9px; }
+.submenu a::after { display: none; }
+.submenu a:hover, .submenu a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); }
+
+/* ---------- Theme switch: the sun sets and the moon rises (or the other way round) ---------- */
+.sky-fx { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+.sky-fx .wash { position: absolute; inset: 0; opacity: 0; animation: sky-wash var(--sky-t) ease both; }
+.sky-fx.to-dark .wash { background: linear-gradient(180deg, rgba(26,36,64,0) 0%, rgba(122,82,72,.38) 62%, rgba(226,140,60,.55) 100%); }
+.sky-fx.to-light .wash { background: linear-gradient(180deg, rgba(255,236,200,0) 0%, rgba(255,214,150,.36) 60%, rgba(255,170,90,.5) 100%); }
+.sky-fx .arc { position: absolute; left: 50%; top: 100%; width: 0; height: 0; transform: rotate(-100deg); }
+.sky-fx .orb { position: absolute; left: -46px; top: calc(min(46vw, 84vh) * -1 - 46px); width: 92px; height: 92px; border-radius: 50%; }
+.sky-fx .sun .orb { background: radial-gradient(circle at 50% 50%, #fff6d8 0 34%, #ffd36b 62%, #f2a541 100%); box-shadow: 0 0 0 14px rgba(255,211,107,.22), 0 0 70px 26px rgba(255,190,90,.55); }
+.sky-fx .moon .orb { background: radial-gradient(circle at 36% 34%, #ffffff 0 18%, #e9edf6 55%, #c3cbdc 100%); box-shadow: inset -16px -10px 0 0 rgba(120,132,160,.38), 0 0 50px 12px rgba(200,214,255,.4); }
+.sky-fx.to-dark .sun, .sky-fx.to-light .moon { animation: orb-set var(--sky-t) cubic-bezier(.45,0,.55,1) both; }
+.sky-fx.to-dark .moon, .sky-fx.to-light .sun { animation: orb-rise var(--sky-t) cubic-bezier(.3,0,.3,1) both; }
+@keyframes orb-set { 0% { transform: rotate(-34deg); opacity: 0; } 9% { opacity: 1; } 56% { transform: rotate(100deg); opacity: 1; } 100% { transform: rotate(100deg); opacity: 0; } }
+@keyframes orb-rise { 0%, 38% { transform: rotate(-100deg); opacity: 1; } 84% { transform: rotate(-34deg); opacity: 1; } 100% { transform: rotate(-30deg); opacity: 0; } }
+@keyframes sky-wash { 0% { opacity: 0; } 46% { opacity: 1; } 100% { opacity: 0; } }
+html.theming body, html.theming .glass, html.theming .nav, html.theming .stats, html.theming .backdrop::after, html.theming .hero-card { transition: background-color .7s ease, color .7s ease, border-color .7s ease; }
