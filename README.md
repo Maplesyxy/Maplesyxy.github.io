@@ -4,10 +4,14 @@ Personal website for Annabelle Yao. Plain static HTML/CSS/JS, no build step.
 
 ## Files
 
-- `index.html` — the single page (hero, about, experience, research, projects, organizations, awards, contact)
+- `index.html` — home: hero, stats, about, experience, research, projects
+- `reads.html` — bookshelves; the books are listed in `reads-data.js` and drawn by `reads.js` (3D book adapted from [mawise/bookshelf](https://github.com/mawise/bookshelf), MIT)
+- `organizations.html`, `awards.html` — their own pages; awards are grouped by year and filter by level
 - `styles.css` — design tokens (light + dark), layout, responsive rules
-- `script.js` — theme toggle, nav highlight, hero plane parallax (scroll + pointer, CSS vars only), one IntersectionObserver reveal; no animation libraries
-- `assets/annabelle.jpg` — portrait; `assets/hero-alps.jpg` — hero background; `assets/bg-seceda.jpg` — fixed backdrop behind the content; `assets/icon-512.png`, `favicon-32.png`, `apple-touch-icon.png` — maple-leaf icon (from the watercolor artwork); `assets/*_Poster.pdf` — research posters
+- `script.js` — theme toggle, small-screen menu, nav highlight, hero and footer scroll parallax (CSS vars only), stats count-up, awards filter, one IntersectionObserver reveal; no libraries
+- `assets/` — portrait, hero and backdrop photos, maple icon, research posters, `footer-range.webp` + `footer-fore.webp` (the two layers of the footer mountains)
+
+The header and the green contact footer are repeated in each of the four HTML files; change them in all four.
 
 ## Preview locally
 
@@ -26,5 +30,5 @@ python3 -m http.server 8000
 
 ## Editing content
 
-Everything is in `index.html`. Publications, projects and awards are plain lists, so add or
-remove `<li>` / `<a class="card">` blocks as needed. The hero portrait is `assets/annabelle.jpg`.
+Publications and projects are plain lists in `index.html`; organizations and awards are plain lists in their own
+pages. To add something to the Reads page, add an entry at the top of a shelf in `reads-data.js` (or a new shelf).
