@@ -42,4 +42,12 @@ window.READS = [
         note: 'Dreamer. Learns a world model from images, then learns behaviours entirely from imagined rollouts in its latent space, sending value gradients back through the imagined trajectories.' },
     ],
   },
+  {
+    id: 'books', name: 'Books', note: 'Books I am reading.',
+    books: [
+      { title: 'Babel', by: 'R.F. Kuang', src: 'Goodreads', pages: 544,
+        url: 'https://www.goodreads.com/book/show/57945316-babel',
+        note: 'From award-winning author R. F. Kuang comes Babel, a hi…' },
+    ],
+  },
 ];
