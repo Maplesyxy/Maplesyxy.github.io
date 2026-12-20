@@ -8,9 +8,6 @@ window.READS = [
   {
     id: 'blogs', name: 'Blogs', note: 'Posts and essays I read recently.',
     books: [
-      { title: 'Popup Timer - Online floating timer and stopwatch', by: 'popup-timer.com', src: 'popup-timer.com', pages: 1, minutes: true,
-        url: 'https://popup-timer.com/',
-        note: 'Easily create a timer or stopwatch as a popup on your screen, directly from within your browser for free. Configure countdown time, alarm settings and more.' },
       { title: 'Greta’s \'read\' books on Goodreads (43 books)', by: 'Goodreads', src: 'Goodreads', pages: 1, minutes: true,
         url: 'https://www.goodreads.com/review/list/151120206?shelf=read',
         note: 'Greta has 43 books on their read shelf: 107 Days by Kamala Harris, Young Man in a Hurry: A Memoir of Discovery by Gavin Newsom, The Art of Power: My Stor...' },
