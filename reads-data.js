@@ -8,9 +8,6 @@ window.READS = [
   {
     id: 'blogs', name: 'Blogs', note: 'Posts and essays I read recently.',
     books: [
-      { title: 'Greta’s \'read\' books on Goodreads (43 books)', by: 'Goodreads', src: 'Goodreads', pages: 1, minutes: true,
-        url: 'https://www.goodreads.com/review/list/151120206?shelf=read',
-        note: 'Greta has 43 books on their read shelf: 107 Days by Kamala Harris, Young Man in a Hurry: A Memoir of Discovery by Gavin Newsom, The Art of Power: My Stor...' },
       { title: 'Cloud Atlas', by: 'David Mitchell', src: 'Goodreads', pages: 509,
         url: 'https://www.goodreads.com/book/show/49628.Cloud_Atlas',
         note: 'A postmodern visionary who is also a master of styles o…' },
