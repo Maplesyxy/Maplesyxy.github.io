@@ -8,9 +8,6 @@ window.READS = [
   {
     id: 'blogs', name: 'Blogs', note: 'Posts and essays I read recently.',
     books: [
-      { title: 'Cloud Atlas', by: 'David Mitchell', src: 'Goodreads', pages: 509,
-        url: 'https://www.goodreads.com/book/show/49628.Cloud_Atlas',
-        note: 'A postmodern visionary who is also a master of styles o…' },
       { title: 'The Devil in the White City: Murder, Magic, and Madness at the Fair That Changed America', by: 'Erik Larson', src: 'Goodreads', pages: 464,
         url: 'https://www.goodreads.com/book/show/397483.The_Devil_in_the_White_City',
         note: 'Author Erik Larson imbues the incredible events surroun…' },
@@ -51,6 +48,9 @@ window.READS = [
   {
     id: 'books', name: 'Books', note: 'Books I am reading.',
     books: [
+      { title: 'Cloud Atlas', by: 'David Mitchell', src: 'Goodreads', pages: 509,
+        url: 'https://www.goodreads.com/book/show/49628.Cloud_Atlas',
+        note: 'A postmodern visionary who is also a master of styles o…' },
       { title: 'Babel', by: 'R.F. Kuang', src: 'Goodreads', pages: 544,
         url: 'https://www.goodreads.com/book/show/57945316-babel',
         note: 'From award-winning author R. F. Kuang comes Babel, a hi…' },
