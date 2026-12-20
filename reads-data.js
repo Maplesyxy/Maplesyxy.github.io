@@ -7,7 +7,11 @@
 window.READS = [
   {
     id: 'blogs', name: 'Blogs', note: 'Posts and essays I read recently.',
-    books: [],
+    books: [
+      { title: 'Cyber Shakedown', by: 'Citrini', src: 'citriniresearch.com', pages: 8, minutes: true,
+        url: 'https://www.citriniresearch.com/p/cyber-shakedown',
+        note: 'It’s Time to Freak Out (and Buy Our Stuff!)' },
+    ],
   },
   {
     id: 'research', name: 'Research', note: 'Papers on my desk right now.',
