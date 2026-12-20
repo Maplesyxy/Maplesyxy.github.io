@@ -12,6 +12,9 @@ window.READS = [
   {
     id: 'research', name: 'Research', note: 'Papers on my desk right now.',
     books: [
+      { title: 'Longformer: The Long-Document Transformer', by: 'Beltagy, Peters, Cohan', src: 'arXiv 2004.05150', pages: 17,
+        url: 'https://arxiv.org/abs/2004.05150',
+        note: 'Transformer-based models are unable to process long sequences due to their self-attention operation, which scales quadratically with the sequence length.' },
       { title: 'Second-Best Trade Is Half Efficient in Multidimensional Markets', by: 'Bergemann, Cai, Wang, Wu, Xu', src: 'arXiv 2611.14489', pages: 29,
         url: 'https://arxiv.org/abs/2611.14489',
         note: 'At least half of the first-best gains from trade can always be achieved in multidimensional two-sided markets, by a mechanism that is incentive compatible, individually rational and budget balanced. The bound is already tight for one item and two traders.' },
